@@ -1,0 +1,43 @@
+{
+  "name": "signalforge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An interactive distributed-systems reliability simulator with topology modeling, failure injection, and real-time telemetry.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build:packages": "npm run build -w @signalforge/shared && npm run build -w @signalforge/simulation",
+    "build": "npm run build:packages && npm run build -w @signalforge/server && npm run build -w @signalforge/web",
+    "dev": "npm run build:packages && concurrently -k -n api,web -c cyan,green \"npm run dev -w @signalforge/server\" \"npm run dev -w @signalforge/web\"",
+    "start": "npm run start -w @signalforge/server",
+    "preview": "npm run preview -w @signalforge/web",
+    "lint": "eslint .",
+    "typecheck": "npm run typecheck -ws --if-present",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build:packages && npm run test -ws --if-present",
+    "test:e2e": "playwright test",
+    "bench": "npm run benchmark -w @signalforge/simulation",
+    "seed": "npm run seed -w @signalforge/server",
+    "docker:validate": "docker compose config"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.65.2",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}
