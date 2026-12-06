@@ -42,7 +42,7 @@
     "start": "npm run start -w @signalforge/server",
     "preview": "npm run preview -w @signalforge/web",
     "lint": "eslint .",
-    "typecheck": "npm run typecheck -ws --if-present",
+    "typecheck": "npm run build:packages && npm run typecheck -ws --if-present",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "npm run build:packages && npm run test -ws --if-present",
