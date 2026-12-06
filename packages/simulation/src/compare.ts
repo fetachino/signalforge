@@ -41,7 +41,10 @@ export function enableResilience(scenario: ScenarioConfig): ScenarioConfig {
         openMs: 8000,
         halfOpenMaxCalls: 2,
       };
-      node.resilience.bulkhead = { enabled: true, maxConcurrent: Math.max(20, Math.round(node.maxQueue * 0.5)) };
+      node.resilience.bulkhead = {
+        enabled: true,
+        maxConcurrent: Math.max(20, Math.round(node.maxQueue * 0.5)),
+      };
     }
     node.resilience.timeout = { enabled: true, timeoutMs };
     if (isCache) {

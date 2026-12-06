@@ -3,7 +3,10 @@ import { SimulationEngine } from "./engine.js";
 import type { RunSimulationOptions, SimulationResult } from "./types.js";
 
 /** Run a scenario to completion without timers. Frames are sampled every N steps. */
-export function runSimulation(scenario: ScenarioConfig, options: RunSimulationOptions = {}): SimulationResult {
+export function runSimulation(
+  scenario: ScenarioConfig,
+  options: RunSimulationOptions = {},
+): SimulationResult {
   const engine = new SimulationEngine(scenario);
   const frames = [];
   const events: SimulationEvent[] = [];

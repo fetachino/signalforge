@@ -278,7 +278,12 @@ export class SimulationEngine {
   }
 
   /** Add a failure at the current simulated time. Returns the created spec. */
-  injectFailure(input: { nodeId: string; type: FailureType; magnitude: number; durationMs?: number | null }): FailureSpec {
+  injectFailure(input: {
+    nodeId: string;
+    type: FailureType;
+    magnitude: number;
+    durationMs?: number | null;
+  }): FailureSpec {
     const target = this.nodes.get(input.nodeId);
     if (!target) throw new Error(`Unknown component: ${input.nodeId}`);
     if (!FAILURE_TYPES.includes(input.type)) throw new Error(`Unknown failure type: ${input.type}`);
@@ -470,8 +475,10 @@ export class SimulationEngine {
 
   private updateSpikeSignal(t: number): void {
     if (this.scenario.traffic.profile !== "spike") return;
-    const start = this.scenario.traffic.spikeStartMs ?? Math.max(1000, Math.floor(this.scenario.traffic.durationMs / 2));
-    const duration = this.scenario.traffic.spikeDurationMs ?? Math.min(10_000, this.scenario.traffic.durationMs / 3);
+    const start =
+      this.scenario.traffic.spikeStartMs ?? Math.max(1000, Math.floor(this.scenario.traffic.durationMs / 2));
+    const duration =
+      this.scenario.traffic.spikeDurationMs ?? Math.min(10_000, this.scenario.traffic.durationMs / 3);
     const active = t >= start && t < start + duration;
     if (active && !this.spikeActive) {
       this.pushEvent(
@@ -653,7 +660,10 @@ export class SimulationEngine {
   private refreshStatuses(): void {
     for (const runtime of this.nodes.values()) {
       if (!runtime.down) {
-        runtime.serviceRate = Math.max(0, runtime.node.capacity * runtime.node.instances * (1 - runtime.capacityLoss));
+        runtime.serviceRate = Math.max(
+          0,
+          runtime.node.capacity * runtime.node.instances * (1 - runtime.capacityLoss),
+        );
       }
       runtime.status = this.componentStatus(runtime);
     }
@@ -801,7 +811,11 @@ export class SimulationEngine {
       return { ok: false, latencyMs: 1, error: "overloaded" };
     }
 
-    if (node.resilience.rateLimit.enabled && runtime.rejectRatio > 0 && this.rng.chance(runtime.rejectRatio)) {
+    if (
+      node.resilience.rateLimit.enabled &&
+      runtime.rejectRatio > 0 &&
+      this.rng.chance(runtime.rejectRatio)
+    ) {
       window.errors += context.weight;
       window.latencies.push(1);
       return { ok: false, latencyMs: 1, error: "rate-limited" };
@@ -952,7 +966,10 @@ export class SimulationEngine {
     return breaker;
   }
 
-  private breakerGate(edge: TopologyEdge, config: { openMs: number; halfOpenMaxCalls: number }): "allow" | "reject" {
+  private breakerGate(
+    edge: TopologyEdge,
+    config: { openMs: number; halfOpenMaxCalls: number },
+  ): "allow" | "reject" {
     const breaker = this.breaker(edge.id);
     if (breaker.state === "open") {
       if (this.simTimeMs - breaker.openedAtMs >= config.openMs) {
@@ -971,7 +988,13 @@ export class SimulationEngine {
 
   private recordBreakerFailure(
     edge: TopologyEdge,
-    config: { enabled: boolean; failureThreshold: number; windowMs: number; openMs: number; halfOpenMaxCalls: number },
+    config: {
+      enabled: boolean;
+      failureThreshold: number;
+      windowMs: number;
+      openMs: number;
+      halfOpenMaxCalls: number;
+    },
   ): void {
     if (!config.enabled) return;
     const breaker = this.breaker(edge.id);
@@ -1237,7 +1260,13 @@ export class SimulationEngine {
     }
     const edges: Record<string, EdgeMetrics> = {};
     for (const edge of this.scenario.topology.edges) {
-      edges[edge.id] = { edgeId: edge.id, callsPerSec: 0, errorRate: 0, breakerState: "closed", rejectedPerSec: 0 };
+      edges[edge.id] = {
+        edgeId: edge.id,
+        callsPerSec: 0,
+        errorRate: 0,
+        breakerState: "closed",
+        rejectedPerSec: 0,
+      };
     }
     return {
       seq: this.seq,

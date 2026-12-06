@@ -15,10 +15,6 @@ export {
   GraphError,
   type GraphIndex,
 } from "./graph.js";
-export {
-  hasErrors,
-  SimulationValidationError,
-  validateScenario,
-} from "./validation.js";
+export { hasErrors, SimulationValidationError, validateScenario } from "./validation.js";
 export { createRandom, type RandomSource } from "./prng.js";
 export type * from "./types.js";

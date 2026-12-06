@@ -1,50 +1,11 @@
-import type {
-  BreakerState,
-  ComponentStatus,
-  EngineStatus,
-  FailureSpec,
-  NodeKind,
-  ScenarioConfig,
-  SimulationEvent,
-  TelemetryFrame,
+import type { ScenarioConfig, SimulationEvent, SimulationSummary, TelemetryFrame } from "@signalforge/shared";
+
+export type {
+  ComparisonSide,
+  NodeSummary,
+  ResilienceComparison,
+  SimulationSummary,
 } from "@signalforge/shared";
-
-export interface NodeSummary {
-  nodeId: string;
-  name: string;
-  kind: NodeKind;
-  calls: number;
-  errors: number;
-  errorRate: number;
-  avgLatencyMs: number;
-  availability: number;
-  peakQueueDepth: number;
-  peakUtilization: number;
-  status: ComponentStatus;
-}
-
-export interface SimulationSummary {
-  status: EngineStatus;
-  seed: number;
-  stepMs: number;
-  durationMs: number;
-  simTimeMs: number;
-  steps: number;
-  totalRequests: number;
-  totalSuccesses: number;
-  totalFailures: number;
-  errorRate: number;
-  availability: number;
-  avgLatencyMs: number;
-  p95LatencyMs: number;
-  peakQueueDepth: number;
-  peakErrorRate: number;
-  peakOpenBreakers: number;
-  retryAttempts: number;
-  activeFailures: FailureSpec[];
-  nodes: NodeSummary[];
-  eventCount: number;
-}
 
 export interface SimulationResult {
   frames: TelemetryFrame[];
@@ -62,25 +23,6 @@ export interface RunSimulationOptions {
   onEvent?: (event: SimulationEvent) => void;
 }
 
-export interface ComparisonSide {
-  label: string;
-  summary: SimulationSummary;
-}
-
-export interface ResilienceComparison {
-  baseline: ComparisonSide;
-  resilient: ComparisonSide;
-  deltas: {
-    errorRate: number;
-    errorRateRelative: number | null;
-    avgLatencyMs: number;
-    p95LatencyMs: number;
-    availability: number;
-    successRps: number;
-  };
-  notes: string[];
-}
-
 export type CallError =
   | "unavailable"
   | "timeout"
@@ -93,4 +35,4 @@ export type CallError =
   | "rate-limited"
   | "depth-limit";
 
-export type { BreakerState, ScenarioConfig };
+export type { ScenarioConfig };

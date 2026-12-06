@@ -220,7 +220,13 @@ const externalOutage: ScenarioSeed = {
           maxQueue: 220,
           resilience: createResilience({
             retries: { enabled: true, maxAttempts: 3, backoffMs: 60 },
-            circuitBreaker: { enabled: true, failureThreshold: 5, windowMs: 4000, openMs: 8000, halfOpenMaxCalls: 2 },
+            circuitBreaker: {
+              enabled: true,
+              failureThreshold: 5,
+              windowMs: 4000,
+              openMs: 8000,
+              halfOpenMaxCalls: 2,
+            },
             timeout: { enabled: true, timeoutMs: 2000 },
           }),
           position: { x: 300, y: 260 },
@@ -394,7 +400,13 @@ const resilientArchitecture: ScenarioSeed = {
           maxQueue: 400,
           resilience: createResilience({
             retries: { enabled: true, maxAttempts: 2, backoffMs: 50 },
-            circuitBreaker: { enabled: true, failureThreshold: 10, windowMs: 5000, openMs: 6000, halfOpenMaxCalls: 2 },
+            circuitBreaker: {
+              enabled: true,
+              failureThreshold: 10,
+              windowMs: 5000,
+              openMs: 6000,
+              halfOpenMaxCalls: 2,
+            },
             timeout: { enabled: true, timeoutMs: 800 },
             bulkhead: { enabled: true, maxConcurrent: 200 },
             cache: { enabled: true, hitRate: 0.35, ttlMs: 15000 },

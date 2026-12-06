@@ -96,7 +96,14 @@ describe("failure semantics", () => {
 
   it("rejects dependency cycles with a readable validation error", () => {
     const scenario = makeScenario();
-    scenario.topology.edges.push({ id: "cycle", source: "db", target: "gateway", latencyMs: 1, errorRate: 0, callsPerRequest: 1 });
+    scenario.topology.edges.push({
+      id: "cycle",
+      source: "db",
+      target: "gateway",
+      latencyMs: 1,
+      errorRate: 0,
+      callsPerRequest: 1,
+    });
     const issues = validateScenario(scenario);
     expect(issues.some((issue) => issue.code === "DEPENDENCY_CYCLE")).toBe(true);
     expect(() => new SimulationEngine(scenario)).toThrow(SimulationValidationError);
@@ -104,7 +111,14 @@ describe("failure semantics", () => {
 
   it("rejects unknown dependency targets", () => {
     const scenario = makeScenario();
-    scenario.topology.edges.push({ id: "ghost", source: "api", target: "missing", latencyMs: 1, errorRate: 0, callsPerRequest: 1 });
+    scenario.topology.edges.push({
+      id: "ghost",
+      source: "api",
+      target: "missing",
+      latencyMs: 1,
+      errorRate: 0,
+      callsPerRequest: 1,
+    });
     const issues = validateScenario(scenario);
     expect(issues.some((issue) => issue.code === "EDGE_TARGET_UNKNOWN")).toBe(true);
     expect(() => new SimulationEngine(scenario)).toThrow(SimulationValidationError);
@@ -138,7 +152,13 @@ describe("resilience mechanisms", () => {
   it("opens a circuit breaker during a persistent outage and records rejections", () => {
     const scenario = makeScenario({
       apiResilience: {
-        circuitBreaker: { enabled: true, failureThreshold: 3, windowMs: 1000, openMs: 60_000, halfOpenMaxCalls: 1 },
+        circuitBreaker: {
+          enabled: true,
+          failureThreshold: 3,
+          windowMs: 1000,
+          openMs: 60_000,
+          halfOpenMaxCalls: 1,
+        },
       },
       failures: [
         { id: "db-out", nodeId: "db", type: "unavailable", magnitude: 0, startAtMs: 0, durationMs: null },

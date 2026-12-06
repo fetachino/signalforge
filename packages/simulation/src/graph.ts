@@ -38,8 +38,10 @@ function buildAdjacency(topology: Topology): {
 
   for (const edge of topology.edges) {
     if (edges.has(edge.id)) throw new GraphError(`Duplicate edge id: ${edge.id}`);
-    if (!nodes.has(edge.source)) throw new GraphError(`Edge ${edge.id} references unknown source ${edge.source}`);
-    if (!nodes.has(edge.target)) throw new GraphError(`Edge ${edge.id} references unknown target ${edge.target}`);
+    if (!nodes.has(edge.source))
+      throw new GraphError(`Edge ${edge.id} references unknown source ${edge.source}`);
+    if (!nodes.has(edge.target))
+      throw new GraphError(`Edge ${edge.id} references unknown target ${edge.target}`);
     edges.set(edge.id, edge);
     outgoing.get(edge.source)?.push(edge);
     incoming.get(edge.target)?.push(edge);
