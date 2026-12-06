@@ -2,8 +2,25 @@
   "name": "signalforge",
   "version": "0.1.0",
   "private": true,
-  "description": "An interactive distributed-systems reliability simulator with topology modeling, failure injection, and real-time telemetry.",
+  "description": "A browser-based distributed-systems reliability simulator with topology modeling, failure injection, deterministic simulation, and live telemetry.",
   "license": "MIT",
+  "author": "Ahmed Balde",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fetachino/signalforge.git"
+  },
+  "homepage": "https://github.com/fetachino/signalforge#readme",
+  "bugs": {
+    "url": "https://github.com/fetachino/signalforge/issues"
+  },
+  "keywords": [
+    "distributed-systems",
+    "reliability",
+    "simulation",
+    "chaos-engineering",
+    "react",
+    "typescript"
+  ],
   "type": "module",
   "workspaces": [
     "packages/*",
@@ -11,6 +28,12 @@
   ],
   "engines": {
     "node": ">=22.13.0"
+  },
+  "overrides": {
+    "ws": "^8.23.1",
+    "engine.io-client": {
+      "ws": "^8.23.1"
+    }
   },
   "scripts": {
     "build:packages": "npm run build -w @signalforge/shared && npm run build -w @signalforge/simulation",
@@ -23,10 +46,12 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "npm run build:packages && npm run test -ws --if-present",
-    "test:e2e": "playwright test",
+    "test:e2e": "npm run build:packages && npm run build -w @signalforge/web && playwright test",
     "bench": "npm run benchmark -w @signalforge/simulation",
     "seed": "npm run seed -w @signalforge/server",
-    "docker:validate": "docker compose config"
+    "docker:validate": "docker compose config",
+    "docker:build": "docker build -t signalforge:local .",
+    "docker:up": "docker compose up --build"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",
