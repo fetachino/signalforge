@@ -1,0 +1,26 @@
+name: signalforge
+
+services:
+  signalforge:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: signalforge:local
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${SIGNALFORGE_PORT:-3001}:3001"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3001
+      SERVE_WEB: "true"
+      SIGNALFORGE_DB: /app/data/signalforge.db
+      SIM_TICK_MS: 100
+      SIM_BROADCAST_MS: 100
+      SIM_SPEED: 1
+    volumes:
+      - signalforge-data:/app/data
+
+volumes:
+  signalforge-data:
